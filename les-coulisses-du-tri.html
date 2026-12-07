@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Les coulisses du tri · La Redonnerie</title>
+  <style>
+    /* La page-cadre : elle reste ouverte du début à la fin du jeu.
+       Les écrans du jeu (accueil, Quai des Dons, niveaux) s'affichent dans le cadre « ecran ».
+       La musique et le plein écran vivent ici, alors ils ne se coupent pas quand on change d'écran. */
+    @font-face { font-family: "Atma"; src: url("assets/charte/polices/Atma-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    /* La fenêtre « Comment t'appelles-tu ? », posée par-dessus le jeu */
+    #prenom { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.45); font-family: "Atma", sans-serif; font-weight: 600; z-index: 10; }
+    #prenom .boite { background: #fff; border-radius: 26px; border: 6px solid #00939d; padding: 34px 46px 28px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    #prenom h2 { margin: 0 0 6px; color: #00939d; font-size: 42px; }
+    #prenom p { margin: 0 0 20px; color: #444; font-size: 21px; }
+    #prenom input { font-family: inherit; font-weight: 600; font-size: 30px; text-align: center; width: 360px; padding: 10px 14px; border: 3px solid #80cc29; border-radius: 14px; outline: none; color: #1f2d3d; }
+    #prenom button { display: block; margin: 22px auto 0; font-family: inherit; font-weight: 600; font-size: 26px; color: #fff; background: #f46a26; border: 0; border-radius: 14px; padding: 10px 34px; cursor: pointer; }
+    #prenom a { display: inline-block; margin-top: 14px; color: #777; font-size: 17px; cursor: pointer; text-decoration: underline; }
+    #ecran { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="ecran" src="echauffement.html" allow="fullscreen; autoplay"></iframe>
+  <div id="prenom">
+    <div class="boite">
+      <h2>Bienvenue au dépôt !</h2>
+      <p>Comment t'appelles-tu ? (il sera écrit sur ton certificat)</p>
+      <input id="prenom-champ" maxlength="20" autocomplete="off" placeholder="Ton prénom">
+      <button id="prenom-ok">C'est parti !</button>
+      <a id="prenom-passer">Jouer sans prénom</a>
+    </div>
+  </div>
+  <audio id="musique" loop preload="none">
+    <source src="assets/sons/musique-eco-pulse.ogg" type="audio/ogg">
+    <source src="assets/sons/musique-eco-pulse.mp3" type="audio/mpeg">
+  </audio>
+  <script src="cadre.js"></script>
+</body>
+</html>

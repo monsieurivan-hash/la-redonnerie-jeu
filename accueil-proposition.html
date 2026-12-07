@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Les coulisses du tri · Accueil (proposition)</title>
+  <style>
+    /* Police Atma, chargée depuis le projet (fonctionne hors ligne) */
+    @font-face {
+      font-family: "Atma";
+      src: url("assets/charte/polices/Atma-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: "Barlow Semi Condensed";
+      src: url("assets/charte/polices/BarlowSemiCondensed-Regular.ttf") format("truetype");
+    }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    /* Empêche le doigt de faire défiler la page pendant qu'on déplace le personnage */
+    #jeu { width: 100%; height: 100%; touch-action: none; }
+  </style>
+</head>
+<body>
+  <div id="jeu"></div>
+  <script src="lib/phaser.min.js"></script>
+  <script src="accueil-proposition.js"></script>
+</body>
+</html>
